@@ -21,9 +21,11 @@ WrapperLens treats data integrity as part of the comparison mechanic. It does no
 
 ## Live demo
 
-Public deployment is not yet linked here. The application is ready for a logged-out browser demo once deployed; no wallet or user account is required.
+**Public app:** https://wrapperlens-production.up.railway.app
 
-Thirty-second judge path after deployment or local startup:
+The deployment is public and requires no wallet, login, or user account.
+
+Thirty-second judge path:
 
 1. Open the app.
 2. Keep **Gold** selected or choose **NVIDIA** / **S&P 500 ETF Trust**.
@@ -138,7 +140,7 @@ The browser calls only same-origin route handlers. CoinGecko authentication stay
 - Data: CoinGecko RWA endpoints and CoinGecko onchain Solana pool endpoint
 - Chain context: Solana mints, pools, DEX identifiers, and Solscan links
 - Tests: Vitest
-- Infrastructure: no database, auth system, wallet integration, or transaction execution
+- Infrastructure: Railway deployment; no database, auth system, wallet integration, or transaction execution
 
 ## Calculation methodology
 
@@ -214,7 +216,6 @@ Selecting any table row opens an evidence drawer containing:
 
 **Remaining submission packaging**
 
-- Public deployment URL
 - Recorded demo video
 
 ## Verify it
