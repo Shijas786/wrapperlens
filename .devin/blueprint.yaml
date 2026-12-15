@@ -1,0 +1,17 @@
+# https://docs.devin.ai/onboard-devin/environment-yaml
+# Commands run from the repo root.
+maintenance: |
+  npm install
+knowledge:
+  - name: test
+    contents: |
+      npm test
+  - name: build
+    contents: |
+      npm run build
+  - name: discovery
+    contents: |
+      Set COINGECKO_API_KEY and COINGECKO_BASE_URL, then run npm run discover. Demo keys use https://api.coingecko.com/api/v3; Pro keys use https://pro-api.coingecko.com/api/v3.
+  - name: notes
+    contents: |
+      Never commit .env or real CoinGecko API keys. The app requires server-side CoinGecko credentials for live data.
