@@ -1,0 +1,972 @@
+{
+  "generatedAt": "2026-12-15T22:36:20.328Z",
+  "credentialHandling": "No API key is included in this file. Requests used the server-side x-cg-pro-api-key header.",
+  "endpoints": [
+    "GET /rwas/list",
+    "GET /rwas/{id}?tokens=true&tokenized_market_data=true",
+    "GET /onchain/networks/solana/tokens/{token_address}/pools?include=base_token,quote_token,dex&page=1&sort=h24_volume_usd_liquidity_desc"
+  ],
+  "rwaList": {
+    "httpStatus": 200,
+    "count": 1913,
+    "requestTimestamp": "2026-12-15T22:35:59.577Z"
+  },
+  "candidateIds": [
+    "gold",
+    "silver",
+    "nvidia",
+    "apple",
+    "tesla",
+    "microsoft",
+    "spdr-s-p-500-etf-trust",
+    "spdr-gold-shares",
+    "ishares-gold-trust",
+    "ishares-silver-trust",
+    "amazon",
+    "broadcom"
+  ],
+  "missingCandidates": [],
+  "assetResults": [
+    {
+      "id": "gold",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 17,
+      "solanaTokenCount": 6,
+      "solanaTokens": [
+        {
+          "coinId": "pax-gold",
+          "symbol": "paxg",
+          "name": "PAX Gold",
+          "issuer": "Paxos Global",
+          "solanaMint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW"
+        },
+        {
+          "coinId": "tether-gold-tokens",
+          "symbol": "xaut0",
+          "name": "Tether Gold Tokens",
+          "issuer": "Tether",
+          "solanaMint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P"
+        },
+        {
+          "coinId": "matrixdock-gold",
+          "symbol": "xaum",
+          "name": "Matrixdock Gold",
+          "issuer": "Matrixdock",
+          "solanaMint": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB"
+        },
+        {
+          "coinId": "gold-token-sa-dgld-tokenized-gold",
+          "symbol": "dgld",
+          "name": "Digital Gold",
+          "issuer": "MKS PAMP",
+          "solanaMint": "dg1dmo6NZNagkwB6EAfUeaco6CFXFLRhb1KCrsqXTVz"
+        },
+        {
+          "coinId": "vnx-gold",
+          "symbol": "vnxau",
+          "name": "VNX Gold",
+          "issuer": "VNX",
+          "solanaMint": "9TPL8droGJ7jThsq4momaoz6uhTcvX2SeMqipoPmNa8R"
+        },
+        {
+          "coinId": "jp-gold-coin",
+          "symbol": "jpgc",
+          "name": "JP Gold Coin",
+          "issuer": "Japaul",
+          "solanaMint": "JPGCPKWfGCEMRraSKhsCcn1qvs7qVaLjmq6ihveXn62"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "pax-gold",
+          "symbol": "paxg",
+          "solanaMint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "2yfN16vb3Fmmj7uFYPbfzyvYNAvSxEtNyd1dtXzzPvEx",
+            "name": "PAXG / USDC",
+            "dex": "ZeroFi",
+            "priceUsd": 3685.8238107867,
+            "reserveUsd": 101359.0728,
+            "volume24hUsd": 224914.547514595
+          }
+        },
+        {
+          "coinId": "tether-gold-tokens",
+          "symbol": "xaut0",
+          "solanaMint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "7WQcQi2dDgZDnpJKwoY7F9cALk3QEUG4kAyhtjZVkVa1",
+            "name": "XAUt0 / GLDx",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 3674.0643783464,
+            "reserveUsd": 412746.1228,
+            "volume24hUsd": 275740.155629484
+          }
+        },
+        {
+          "coinId": "matrixdock-gold",
+          "symbol": "xaum",
+          "solanaMint": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+          "httpStatus": 200,
+          "poolCount": 2,
+          "usablePricePoolCount": 2,
+          "topPool": {
+            "address": "GxmnK8EyEhNebxCGiosFmG7Vjk2Njvt2cMcz2uUhWxL1",
+            "name": "XAUM / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 3697.2809774828,
+            "reserveUsd": 123852.0686,
+            "volume24hUsd": 93.585982803
+          }
+        },
+        {
+          "coinId": "gold-token-sa-dgld-tokenized-gold",
+          "symbol": "dgld",
+          "solanaMint": "dg1dmo6NZNagkwB6EAfUeaco6CFXFLRhb1KCrsqXTVz",
+          "httpStatus": 200,
+          "poolCount": 8,
+          "usablePricePoolCount": 8,
+          "topPool": {
+            "address": "rQsUkcKpia3v3VykWVNZWALuYehNZSTTjDa7qJ3oxWs",
+            "name": "DGLD / USDC",
+            "dex": "Hadron",
+            "priceUsd": 3687.1385746186,
+            "reserveUsd": 1939011.0482,
+            "volume24hUsd": 8845.5246791058
+          }
+        },
+        {
+          "coinId": "vnx-gold",
+          "symbol": "vnxau",
+          "solanaMint": "9TPL8droGJ7jThsq4momaoz6uhTcvX2SeMqipoPmNa8R",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "2heEe7SnmSap5CvYaEPLLws8kaYJtzA5k2Chwnm5ed3V",
+            "name": "VNXAU / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 119.2404550672,
+            "reserveUsd": 224927.991,
+            "volume24hUsd": 1359.743899218
+          }
+        },
+        {
+          "coinId": "jp-gold-coin",
+          "symbol": "jpgc",
+          "solanaMint": "JPGCPKWfGCEMRraSKhsCcn1qvs7qVaLjmq6ihveXn62",
+          "httpStatus": 200,
+          "poolCount": 0,
+          "usablePricePoolCount": 0,
+          "topPool": null
+        }
+      ],
+      "usableSolanaWrapperCount": 5
+    },
+    {
+      "id": "silver",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 5,
+      "solanaTokenCount": 0,
+      "solanaTokens": [],
+      "poolChecks": [],
+      "usableSolanaWrapperCount": 0
+    },
+    {
+      "id": "nvidia",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 14,
+      "solanaTokenCount": 4,
+      "solanaTokens": [
+        {
+          "coinId": "nvidia-xstock",
+          "symbol": "nvdax",
+          "name": "NVIDIA xStock",
+          "issuer": "xStocks",
+          "solanaMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+        },
+        {
+          "coinId": "nvidia-ondo-tokenized-stock",
+          "symbol": "nvdaon",
+          "name": "NVIDIA (Ondo Tokenized Stock)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo"
+        },
+        {
+          "coinId": "nvidia-backpack-securities",
+          "symbol": "nvda",
+          "name": "Nvidia (Backpack Securities)",
+          "issuer": "Backpack Securities",
+          "solanaMint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv"
+        },
+        {
+          "coinId": "nvdia-securitize-tokenized-stock",
+          "symbol": "nvda",
+          "name": "NVIDIA (Securitize Tokenized Stock)",
+          "issuer": "Securitize",
+          "solanaMint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "nvidia-xstock",
+          "symbol": "nvdax",
+          "solanaMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+            "name": "NVDAx / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 120.183373974,
+            "reserveUsd": 2202280.5419,
+            "volume24hUsd": 1833371.34978454
+          }
+        },
+        {
+          "coinId": "nvidia-ondo-tokenized-stock",
+          "symbol": "nvdaon",
+          "solanaMint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+          "httpStatus": 200,
+          "poolCount": 5,
+          "usablePricePoolCount": 5,
+          "topPool": {
+            "address": "Hrxr1QebBryjbHkfpE2t8sBNRNe2hFcRfToaNmkLtEgT",
+            "name": "NVDAon / USDT",
+            "dex": "Manifest",
+            "priceUsd": 130.7136058804,
+            "reserveUsd": null,
+            "volume24hUsd": 9.9067430149
+          }
+        },
+        {
+          "coinId": "nvidia-backpack-securities",
+          "symbol": "nvda",
+          "solanaMint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "39WocYEPr94xTaR7xpc9phndeH7cm1mBzQTkg7aHh1cZ",
+            "name": "NVDA / SOL",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 119.7321355688,
+            "reserveUsd": 403000.5961,
+            "volume24hUsd": 471295.239085692
+          }
+        },
+        {
+          "coinId": "nvdia-securitize-tokenized-stock",
+          "symbol": "nvda",
+          "solanaMint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+          "httpStatus": 200,
+          "poolCount": 0,
+          "usablePricePoolCount": 0,
+          "topPool": null
+        }
+      ],
+      "usableSolanaWrapperCount": 3
+    },
+    {
+      "id": "apple",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 13,
+      "solanaTokenCount": 4,
+      "solanaTokens": [
+        {
+          "coinId": "apple-xstock",
+          "symbol": "aaplx",
+          "name": "Apple xStock",
+          "issuer": "xStocks",
+          "solanaMint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp"
+        },
+        {
+          "coinId": "apple-ondo-tokenized-stock",
+          "symbol": "aaplon",
+          "name": "Apple (Ondo Tokenized Stock)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo"
+        },
+        {
+          "coinId": "apple-backpack-securities",
+          "symbol": "aapl",
+          "name": "Apple (Backpack Securities)",
+          "issuer": "Backpack Securities",
+          "solanaMint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8"
+        },
+        {
+          "coinId": "apple-securitize-tokenized-stock",
+          "symbol": "aapl",
+          "name": "Apple (Securitize Tokenized Stock)",
+          "issuer": "Securitize",
+          "solanaMint": "3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "apple-xstock",
+          "symbol": "aaplx",
+          "solanaMint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
+            "name": "AAPLx / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 328.914481271,
+            "reserveUsd": 265044.7689,
+            "volume24hUsd": 87281.5112590867
+          }
+        },
+        {
+          "coinId": "apple-ondo-tokenized-stock",
+          "symbol": "aaplon",
+          "solanaMint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+          "httpStatus": 200,
+          "poolCount": 5,
+          "usablePricePoolCount": 5,
+          "topPool": {
+            "address": "Eooam7ShtPZhQzq42ZeX1sAqFTtdhUCMjSYDAff334Hg",
+            "name": "AAPLon / USDC",
+            "dex": "Meteora",
+            "priceUsd": 313.4001932207,
+            "reserveUsd": 1614.0318,
+            "volume24hUsd": 0
+          }
+        },
+        {
+          "coinId": "apple-backpack-securities",
+          "symbol": "aapl",
+          "solanaMint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "EJreqSHEfEP2JkKJFfKzHF7gqW3W6PwsaZrNTStWRDT7",
+            "name": "AAPL / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 328.595226678,
+            "reserveUsd": 296899.581,
+            "volume24hUsd": 28067.0164293763
+          }
+        },
+        {
+          "coinId": "apple-securitize-tokenized-stock",
+          "symbol": "aapl",
+          "solanaMint": "3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD",
+          "httpStatus": 200,
+          "poolCount": 0,
+          "usablePricePoolCount": 0,
+          "topPool": null
+        }
+      ],
+      "usableSolanaWrapperCount": 3
+    },
+    {
+      "id": "tesla",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 13,
+      "solanaTokenCount": 4,
+      "solanaTokens": [
+        {
+          "coinId": "tesla-xstock",
+          "symbol": "tslax",
+          "name": "Tesla xStock",
+          "issuer": "xStocks",
+          "solanaMint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+        },
+        {
+          "coinId": "tesla-ondo-tokenized-stock",
+          "symbol": "tslaon",
+          "name": "Tesla (Ondo Tokenized Stock)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo"
+        },
+        {
+          "coinId": "tesla-backpack-securities",
+          "symbol": "tsla",
+          "name": "Tesla (Backpack Securities)",
+          "issuer": "Backpack Securities",
+          "solanaMint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S"
+        },
+        {
+          "coinId": "tesla-securitize-tokenized-stock",
+          "symbol": "tsla",
+          "name": "Tesla (Securitize Tokenized Stock)",
+          "issuer": "Securitize",
+          "solanaMint": "HMgreFGFGZswE8L2zF2hNeWaSunwFAV93gWiTB9tjFUv"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "tesla-xstock",
+          "symbol": "tslax",
+          "solanaMint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+            "name": "TSLAx / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 367.3352167606,
+            "reserveUsd": 1957917.3809,
+            "volume24hUsd": 1667416.04409221
+          }
+        },
+        {
+          "coinId": "tesla-ondo-tokenized-stock",
+          "symbol": "tslaon",
+          "solanaMint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
+          "httpStatus": 200,
+          "poolCount": 4,
+          "usablePricePoolCount": 4,
+          "topPool": {
+            "address": "47bcTBZVNXPoXE47NhqPVQkoUMKLDPzALCEsBkiTgTua",
+            "name": "TSLAon / TSLAx",
+            "dex": "Meteora",
+            "priceUsd": 350.1646656116,
+            "reserveUsd": 2151.9491,
+            "volume24hUsd": 0
+          }
+        },
+        {
+          "coinId": "tesla-backpack-securities",
+          "symbol": "tsla",
+          "solanaMint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "4hZm9mBGP4A8hXM9TB7DnfqfYT7qrXr58q8jYXcXLDo3",
+            "name": "TSLA / USDC",
+            "dex": "Orca",
+            "priceUsd": 366.6796782586,
+            "reserveUsd": 925823.2217,
+            "volume24hUsd": 514401.295437048
+          }
+        },
+        {
+          "coinId": "tesla-securitize-tokenized-stock",
+          "symbol": "tsla",
+          "solanaMint": "HMgreFGFGZswE8L2zF2hNeWaSunwFAV93gWiTB9tjFUv",
+          "httpStatus": 200,
+          "poolCount": 0,
+          "usablePricePoolCount": 0,
+          "topPool": null
+        }
+      ],
+      "usableSolanaWrapperCount": 3
+    },
+    {
+      "id": "microsoft",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 12,
+      "solanaTokenCount": 3,
+      "solanaTokens": [
+        {
+          "coinId": "microsoft-xstock",
+          "symbol": "msftx",
+          "name": "Microsoft xStock",
+          "issuer": "xStocks",
+          "solanaMint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX"
+        },
+        {
+          "coinId": "microsoft-ondo-tokenized-stock",
+          "symbol": "msfton",
+          "name": "Microsoft (Ondo Tokenized Stock)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo"
+        },
+        {
+          "coinId": "microsoft-securitize-tokenized-stock",
+          "symbol": "msft",
+          "name": "Microsoft (Securitize Tokenized Stock)",
+          "issuer": "Securitize",
+          "solanaMint": "6V4gLu7aC63e6CTEJXu71wtx5FMrZ3FQoST7UXXqgPuQ"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "microsoft-xstock",
+          "symbol": "msftx",
+          "solanaMint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "D6bRhQUcR9B7bPbbqgxpE17MjyUjBtr8hHQCcJoHrrv1",
+            "name": "MSFTx / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 426.5266924745,
+            "reserveUsd": 317845.4034,
+            "volume24hUsd": 170942.730852966
+          }
+        },
+        {
+          "coinId": "microsoft-ondo-tokenized-stock",
+          "symbol": "msfton",
+          "solanaMint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo",
+          "httpStatus": 200,
+          "poolCount": 3,
+          "usablePricePoolCount": 3,
+          "topPool": {
+            "address": "6wvHgGq8YGG3HmsdiKfLfCy6qgcJjchiBqSqtR3vvX3L",
+            "name": "MSFTon / USDC",
+            "dex": "Orca",
+            "priceUsd": 266.4598874013,
+            "reserveUsd": 4.5215,
+            "volume24hUsd": 0
+          }
+        },
+        {
+          "coinId": "microsoft-securitize-tokenized-stock",
+          "symbol": "msft",
+          "solanaMint": "6V4gLu7aC63e6CTEJXu71wtx5FMrZ3FQoST7UXXqgPuQ",
+          "httpStatus": 200,
+          "poolCount": 0,
+          "usablePricePoolCount": 0,
+          "topPool": null
+        }
+      ],
+      "usableSolanaWrapperCount": 2
+    },
+    {
+      "id": "spdr-s-p-500-etf-trust",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 10,
+      "solanaTokenCount": 3,
+      "solanaTokens": [
+        {
+          "coinId": "sp500-xstock",
+          "symbol": "spyx",
+          "name": "SP500 xStock",
+          "issuer": "xStocks",
+          "solanaMint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+        },
+        {
+          "coinId": "spdr-s-p-500-etf-ondo-tokenized-etf",
+          "symbol": "spyon",
+          "name": "SPDR S&P 500 ETF (Ondo Tokenized ETF)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo"
+        },
+        {
+          "coinId": "state-street-spdr-s-p-500-etf-trust-backpack-securities",
+          "symbol": "spy",
+          "name": "State Street SPDR S&P 500 ETF Trust (Backpack Securities)",
+          "issuer": "Backpack Securities",
+          "solanaMint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "sp500-xstock",
+          "symbol": "spyx",
+          "solanaMint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
+            "name": "SPYx / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 696.1046775819,
+            "reserveUsd": 1867167.2785,
+            "volume24hUsd": 647161.799695497
+          }
+        },
+        {
+          "coinId": "spdr-s-p-500-etf-ondo-tokenized-etf",
+          "symbol": "spyon",
+          "solanaMint": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo",
+          "httpStatus": 200,
+          "poolCount": 7,
+          "usablePricePoolCount": 7,
+          "topPool": {
+            "address": "Dk9YqpRdd8UkALuGcXrPhEck64Bkr68QoKBYn8A8stVe",
+            "name": "SPYon / SPYx",
+            "dex": "Meteora",
+            "priceUsd": 698.1982311407,
+            "reserveUsd": 12421.3053,
+            "volume24hUsd": 487.6934411059
+          }
+        },
+        {
+          "coinId": "state-street-spdr-s-p-500-etf-trust-backpack-securities",
+          "symbol": "spy",
+          "solanaMint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "9sRL56L93yiyCJbn3a8WCDQ4dYZxiyzUPoh7uYZbwhQN",
+            "name": "SPY / SPYx",
+            "dex": "Meteora",
+            "priceUsd": 690.336053992,
+            "reserveUsd": 51083.5137,
+            "volume24hUsd": 90800.3772862648
+          }
+        }
+      ],
+      "usableSolanaWrapperCount": 3
+    },
+    {
+      "id": "spdr-gold-shares",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 6,
+      "solanaTokenCount": 2,
+      "solanaTokens": [
+        {
+          "coinId": "spdr-gold-shares-ondo-tokenized",
+          "symbol": "gldon",
+          "name": "SPDR Gold Shares (Ondo Tokenized)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo"
+        },
+        {
+          "coinId": "gold-xstock",
+          "symbol": "gldx",
+          "name": "Gold xStock",
+          "issuer": "xStocks",
+          "solanaMint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "spdr-gold-shares-ondo-tokenized",
+          "symbol": "gldon",
+          "solanaMint": "hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo",
+          "httpStatus": 200,
+          "poolCount": 2,
+          "usablePricePoolCount": 2,
+          "topPool": {
+            "address": "DMGAFe7PKmJvbZ8RMuH2TYcJcGmq1M4RsNiFukSjX1uX",
+            "name": "GLDon / USDC",
+            "dex": "Meteora",
+            "priceUsd": 422.937998166,
+            "reserveUsd": 405.0801,
+            "volume24hUsd": 0
+          }
+        },
+        {
+          "coinId": "gold-xstock",
+          "symbol": "gldx",
+          "solanaMint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "78ReVNMLGRWmjtf2HmBoHUe2pRcsctXTTbxJnbhchyze",
+            "name": "GLDx / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 338.4192593499,
+            "reserveUsd": 610106.3166,
+            "volume24hUsd": 378928.76319128
+          }
+        }
+      ],
+      "usableSolanaWrapperCount": 2
+    },
+    {
+      "id": "ishares-gold-trust",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 4,
+      "solanaTokenCount": 1,
+      "solanaTokens": [
+        {
+          "coinId": "ishares-gold-trust-ondo-tokenized-stock",
+          "symbol": "iauon",
+          "name": "iShares Gold Trust (Ondo Tokenized Stock)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "M77ZvkZ8zW5udRbuJCbuwSwavRa7bGAZYMTwru8ondo"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "ishares-gold-trust-ondo-tokenized-stock",
+          "symbol": "iauon",
+          "solanaMint": "M77ZvkZ8zW5udRbuJCbuwSwavRa7bGAZYMTwru8ondo",
+          "httpStatus": 200,
+          "poolCount": 1,
+          "usablePricePoolCount": 1,
+          "topPool": {
+            "address": "3GutTX9jjQrX3jfbst2P6faAeWrgh1h4MYEirtFVueTX",
+            "name": "IAUon / USDC",
+            "dex": "Manifest",
+            "priceUsd": 28.6968097281,
+            "reserveUsd": null,
+            "volume24hUsd": 0
+          }
+        }
+      ],
+      "usableSolanaWrapperCount": 1
+    },
+    {
+      "id": "ishares-silver-trust",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 6,
+      "solanaTokenCount": 2,
+      "solanaTokens": [
+        {
+          "coinId": "ishares-silver-trust-ondo-tokenized-stock",
+          "symbol": "slvon",
+          "name": "iShares Silver Trust (Ondo Tokenized Stock)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo"
+        },
+        {
+          "coinId": "ishares-silver-trust-xstock",
+          "symbol": "slvx",
+          "name": "iShares Silver Trust xStock",
+          "issuer": "xStocks",
+          "solanaMint": "XsxAd6okt8y1RRK6gNg7iJaqiWNiq5Md5EDf3ZrF2dm"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "ishares-silver-trust-ondo-tokenized-stock",
+          "symbol": "slvon",
+          "solanaMint": "iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo",
+          "httpStatus": 200,
+          "poolCount": 19,
+          "usablePricePoolCount": 19,
+          "topPool": {
+            "address": "3jC7CsQsceHwApw6Fex6iv9PVrRADnd3i1ikLDAv5gKK",
+            "name": "SLVon / USDC",
+            "dex": "Manifest",
+            "priceUsd": 38.3694656253,
+            "reserveUsd": null,
+            "volume24hUsd": 0.8931615815
+          }
+        },
+        {
+          "coinId": "ishares-silver-trust-xstock",
+          "symbol": "slvx",
+          "solanaMint": "XsxAd6okt8y1RRK6gNg7iJaqiWNiq5Md5EDf3ZrF2dm",
+          "httpStatus": 200,
+          "poolCount": 17,
+          "usablePricePoolCount": 17,
+          "topPool": {
+            "address": "2w1UbD7UuEDthqgQMo8AsanU8u5uLsF4mfbtH4sKEqau",
+            "name": "SLVx / GLDx",
+            "dex": "Orca",
+            "priceUsd": 40.1505939893,
+            "reserveUsd": 136.153,
+            "volume24hUsd": 10.2777114992
+          }
+        }
+      ],
+      "usableSolanaWrapperCount": 2
+    },
+    {
+      "id": "amazon",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 13,
+      "solanaTokenCount": 4,
+      "solanaTokens": [
+        {
+          "coinId": "amazon-xstock",
+          "symbol": "amznx",
+          "name": "Amazon xStock",
+          "issuer": "xStocks",
+          "solanaMint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg"
+        },
+        {
+          "coinId": "amazon-ondo-tokenized-stock",
+          "symbol": "amznon",
+          "name": "Amazon (Ondo Tokenized Stock)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo"
+        },
+        {
+          "coinId": "amazon-backpack-securities",
+          "symbol": "amzn",
+          "name": "Amazon (Backpack Securities)",
+          "issuer": "Backpack Securities",
+          "solanaMint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B"
+        },
+        {
+          "coinId": "amazon-securitize-tokenized-stock",
+          "symbol": "amzn",
+          "name": "Amazon (Securitize Tokenized Stock)",
+          "issuer": "Securitize",
+          "solanaMint": "8kVtvtb8cj512xeweEchkNVUccvcXq2Yo7CvDPZpytBP"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "amazon-xstock",
+          "symbol": "amznx",
+          "solanaMint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "6m5aXAve4uh6Kt4ytKyCLWNMjd8PYP5vujwNCtycrUiD",
+            "name": "AMZNx / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 250.3347517159,
+            "reserveUsd": 411611.2796,
+            "volume24hUsd": 150859.363529351
+          }
+        },
+        {
+          "coinId": "amazon-ondo-tokenized-stock",
+          "symbol": "amznon",
+          "solanaMint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+          "httpStatus": 200,
+          "poolCount": 1,
+          "usablePricePoolCount": 1,
+          "topPool": {
+            "address": "CFzy2uBLDXZ1612f1otBdvVtQPK4nC3pdZDL56JwCequ",
+            "name": "AMZNon / USDC",
+            "dex": "Manifest",
+            "priceUsd": 116.4032162237,
+            "reserveUsd": null,
+            "volume24hUsd": 0
+          }
+        },
+        {
+          "coinId": "amazon-backpack-securities",
+          "symbol": "amzn",
+          "solanaMint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "7HZrWQE8o4dtC5XPNsRuWLKbgz5oRJCfZEbfdjkY8e1S",
+            "name": "AMZN / USDC",
+            "dex": "Orca",
+            "priceUsd": 251.2989755438,
+            "reserveUsd": 301329.0437,
+            "volume24hUsd": 62279.3642060593
+          }
+        },
+        {
+          "coinId": "amazon-securitize-tokenized-stock",
+          "symbol": "amzn",
+          "solanaMint": "8kVtvtb8cj512xeweEchkNVUccvcXq2Yo7CvDPZpytBP",
+          "httpStatus": 200,
+          "poolCount": 0,
+          "usablePricePoolCount": 0,
+          "topPool": null
+        }
+      ],
+      "usableSolanaWrapperCount": 3
+    },
+    {
+      "id": "broadcom",
+      "status": "ok",
+      "httpStatus": 200,
+      "tokenCount": 11,
+      "solanaTokenCount": 3,
+      "solanaTokens": [
+        {
+          "coinId": "broadcom-xstock",
+          "symbol": "avgox",
+          "name": "Broadcom xStock",
+          "issuer": "xStocks",
+          "solanaMint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo"
+        },
+        {
+          "coinId": "broadcom-ondo-tokenized-stock",
+          "symbol": "avgoon",
+          "name": "Broadcom (Ondo Tokenized Stock)",
+          "issuer": "Ondo Finance",
+          "solanaMint": "1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo"
+        },
+        {
+          "coinId": "broadcom-backpack-securities",
+          "symbol": "avgo",
+          "name": "Broadcom (Backpack Securities)",
+          "issuer": "Backpack Securities",
+          "solanaMint": "AVGoo4BQGsEfAmu4HU2deZTaTmLoqB3q3EzKXqAANGYD"
+        }
+      ],
+      "poolChecks": [
+        {
+          "coinId": "broadcom-xstock",
+          "symbol": "avgox",
+          "solanaMint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "EkpbWmPzrzFsv2xkJRdvWs61aRuDBVdrJK7WQmctBFnB",
+            "name": "AVGOx / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 352.4627941098,
+            "reserveUsd": 331660.8534,
+            "volume24hUsd": 27582.5249708243
+          }
+        },
+        {
+          "coinId": "broadcom-ondo-tokenized-stock",
+          "symbol": "avgoon",
+          "solanaMint": "1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo",
+          "httpStatus": 200,
+          "poolCount": 2,
+          "usablePricePoolCount": 2,
+          "topPool": {
+            "address": "5d1D1kHyQLvsw48SSEz68YCLBNwR18nhBbiyai2qk8jM",
+            "name": "JupUSD / AVGOon",
+            "dex": "Manifest",
+            "priceUsd": 342.2555003449,
+            "reserveUsd": null,
+            "volume24hUsd": 0
+          }
+        },
+        {
+          "coinId": "broadcom-backpack-securities",
+          "symbol": "avgo",
+          "solanaMint": "AVGoo4BQGsEfAmu4HU2deZTaTmLoqB3q3EzKXqAANGYD",
+          "httpStatus": 200,
+          "poolCount": 20,
+          "usablePricePoolCount": 20,
+          "topPool": {
+            "address": "4bx8rbxS783kf6CSY6SEMMDcd9UdoAJS3DpKdfmBa8XL",
+            "name": "AVGO / USDC",
+            "dex": "Raydium (CLMM)",
+            "priceUsd": 349.6571636066,
+            "reserveUsd": 51257.4725,
+            "volume24hUsd": 28.4141894673
+          }
+        }
+      ],
+      "usableSolanaWrapperCount": 3
+    }
+  ],
+  "verifiedAssets": [
+    "gold",
+    "nvidia",
+    "apple",
+    "tesla",
+    "microsoft",
+    "spdr-s-p-500-etf-trust",
+    "spdr-gold-shares",
+    "ishares-silver-trust",
+    "amazon",
+    "broadcom"
+  ],
+  "note": "This discovery file records endpoint behavior and availability only. It does not hardcode market conclusions into the application."
+}
