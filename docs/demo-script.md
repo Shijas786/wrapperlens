@@ -10,7 +10,7 @@
 
 ## 0:50–1:20 — Insight
 
-"The summary cards show how many Solana wrappers were found, how many survived the deterministic eligibility rules, the median reference price, the observed high-low spread, and the final verdict. This is not a trading recommendation. It is a reproducible market observation using explicitly displayed thresholds."
+"Compare assets shows all three snapshots side by side. The coverage bar tells us how many distinct Solana mints qualified, and why others didn’t. Watch what happens when I change minimum volume. The comparison recalculates from the same pool observations, without fetching new prices. Reset puts us back at the default thresholds."
 
 ## 1:20–1:50 — Evidence
 
@@ -18,7 +18,7 @@
 
 ## 1:50–2:20 — Solana integration
 
-"Solana is not just a tag in the interface. The exact mint comes from the RWA wrapper response, the pool record comes from the Solana onchain endpoint, and both the mint and primary pool link to Solscan. The reserve label is deliberately narrow: it is the selected primary pool reserve, not a claim about total Solana liquidity."
+"Load history refreshes the selected asset and checks the last 24 complete hours for these Solana mints. Each bar compares closes from the same hour across all currently eligible pools. A missing trade leaves a gap. We are not assuming that today’s liquidity was available yesterday."
 
 ## 2:20–2:45 — Reliability
 
@@ -26,4 +26,4 @@
 
 ## 2:45–3:00 — Close
 
-"WrapperLens provides deterministic, source-backed observations of tokenized real-world-asset wrappers on Solana. It shows what was observed, what was excluded, and exactly which API records support each number, without turning incomplete market data into unsupported trading advice."
+"I can copy the insight or download a card with the comparison, its timestamp, and the rules behind it. That’s WrapperLens: same asset, different wrappers, and evidence for the gap."

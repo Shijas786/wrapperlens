@@ -1,5 +1,6 @@
 import type {
   AnalysisComputation,
+  AnalysisResponse,
   PoolObservation,
   RequestReceipt,
   RwaToken,
@@ -45,8 +46,7 @@ export function deviationBps(price: number, referencePrice: number): number | nu
 export function selectPrimaryPool(pools: PoolObservation[]): PoolObservation | null {
   let selected: PoolObservation | null = null;
   for (const pool of pools) {
-    if (pool.priceUsd === null || pool.priceUsd <= 0) continue;
-    if (pool.reserveUsd === null || pool.reserveUsd <= 0) continue;
+    if (positiveFiniteNumber(pool.priceUsd) === null || positiveFiniteNumber(pool.reserveUsd) === null) continue;
     if (!selected || (pool.reserveUsd ?? 0) > (selected.reserveUsd ?? 0)) selected = pool;
   }
   return selected;
@@ -113,14 +113,26 @@ function emptyCalculation() {
   };
 }
 
-function rowKey(token: RwaToken, index: number): string {
-  return token.id ?? token.symbol ?? token.name ?? `token-${index}`;
+export function solanaMintOf(token: RwaToken): string | null {
+  const mint = token.platforms?.solana;
+  return typeof mint === "string" ? mint.trim() || null : null;
+}
+
+// Subtracting two decimal prices can put an exact threshold a few ulps below it.
+function snapFraction(value: number, threshold: number): number {
+  return Math.abs(value - threshold) <= 2 * Number.EPSILON ? threshold : value;
+}
+
+export function formatSpread(value: number, threshold: number): string {
+  const rounded = value.toFixed(1);
+  if (Number(rounded) === threshold && value !== threshold) {
+    return `${value < threshold ? "<" : ">"}${threshold} bps`;
+  }
+  return `${rounded} bps`;
 }
 
 function makeBaseRow(rwaId: string, token: RwaToken): WrapperAnalysis {
-  const solanaMint = typeof token.platforms?.solana === "string" && token.platforms.solana.trim() !== ""
-    ? token.platforms.solana
-    : null;
+  const solanaMint = solanaMintOf(token);
   return {
     rwaId,
     coinId: token.id ?? null,
@@ -153,16 +165,23 @@ function exclude(row: WrapperAnalysis, status: WrapperStatus, reason: string) {
 
 export function analyzeWrappers(input: AnalyzeInput): AnalysisComputation {
   const thresholds = input.thresholds ?? DEFAULT_THRESHOLDS;
+  const seenMints = new Set<string>();
   const rows = input.tokens.map((token, index) => {
     const row = makeBaseRow(input.rwaId, token);
-    const key = rowKey(token, index);
 
     if (!row.solanaMint) {
       exclude(row, "NO_SOLANA_MINT", "The RWA token entry does not include a Solana contract address.");
       return row;
     }
 
-    const poolResult = input.poolResults.get(key);
+    if (seenMints.has(row.solanaMint)) {
+      exclude(row, "DUPLICATE_MINT", "Another listing already represents this Solana mint. It is counted only once.");
+      return row;
+    }
+    seenMints.add(row.solanaMint);
+    // Also accept the original coin-keyed inputs from direct callers.
+    const poolResult = input.poolResults.get(`solana:${row.solanaMint}`)
+      ?? input.poolResults.get(token.id ?? token.symbol ?? token.name ?? `token-${index}`);
     if (!poolResult) {
       exclude(row, "API_ERROR", "No Solana pool result was available for this wrapper.");
       return row;
@@ -207,16 +226,21 @@ export function analyzeWrappers(input: AnalyzeInput): AnalysisComputation {
       exclude(row, "MISSING_LIQUIDITY", "The selected pool is missing valid reserve or 24-hour volume data.");
       return row;
     }
+    return row;
+  });
+  return compare(rows, thresholds);
+}
+
+function compare(rows: WrapperAnalysis[], thresholds: Thresholds): AnalysisComputation {
+  for (const row of rows) {
+    if (row.status !== "ELIGIBLE" || row.reserveUsd === null || row.volume24hUsd === null) continue;
     if (row.reserveUsd < thresholds.minReserveUsd || row.volume24hUsd < thresholds.minVolume24hUsd) {
       const reasons = [];
       if (row.reserveUsd < thresholds.minReserveUsd) reasons.push(`primary pool reserve below $${thresholds.minReserveUsd.toLocaleString()}`);
       if (row.volume24hUsd < thresholds.minVolume24hUsd) reasons.push(`primary pool 24h volume below $${thresholds.minVolume24hUsd.toLocaleString()}`);
       exclude(row, "BELOW_THRESHOLD", `Below product thresholds: ${reasons.join(" and ")}.`);
-      return row;
     }
-
-    return row;
-  });
+  }
 
   const initiallyEligible = rows.filter((row) => row.status === "ELIGIBLE" && row.observedPriceUsd !== null);
   const preliminaryMedianPriceUsd = median(initiallyEligible.map((row) => row.observedPriceUsd as number));
@@ -224,7 +248,7 @@ export function analyzeWrappers(input: AnalyzeInput): AnalysisComputation {
   if (preliminaryMedianPriceUsd !== null) {
     for (const row of initiallyEligible) {
       const price = row.observedPriceUsd as number;
-      const distance = Math.abs(price - preliminaryMedianPriceUsd) / preliminaryMedianPriceUsd;
+      const distance = snapFraction(Math.abs(price - preliminaryMedianPriceUsd) / preliminaryMedianPriceUsd, thresholds.outlierReviewFraction);
       const matchedRatio = detectPossibleUnitMismatch(price, preliminaryMedianPriceUsd);
       row.calculation.preliminaryMedianPriceUsd = preliminaryMedianPriceUsd;
       row.calculation.distanceFromPreliminaryMedianPct = distance * 100;
@@ -250,7 +274,10 @@ export function analyzeWrappers(input: AnalyzeInput): AnalysisComputation {
 
   for (const row of rows) {
     row.calculation.finalReferencePriceUsd = referencePriceUsd;
-    row.calculation.includedInReference = referenceRows.some((candidate) => candidate === row);
+    row.calculation.includedInReference = row.status === "ELIGIBLE" && row.observedPriceUsd !== null;
+    if (row.calculation.includedInReference && referencePriceUsd !== null && row.observedPriceUsd !== null) {
+      row.deviationBps = deviationBps(row.observedPriceUsd, referencePriceUsd);
+    }
   }
 
   let spreadBps: number | null = null;
@@ -261,11 +288,11 @@ export function analyzeWrappers(input: AnalyzeInput): AnalysisComputation {
     let highest = referenceRows[0];
     let lowest = referenceRows[0];
     for (const row of referenceRows) {
-      row.deviationBps = deviationBps(row.observedPriceUsd as number, referencePriceUsd);
       if ((row.observedPriceUsd as number) > (highest.observedPriceUsd as number)) highest = row;
       if ((row.observedPriceUsd as number) < (lowest.observedPriceUsd as number)) lowest = row;
     }
-    spreadBps = (((highest.observedPriceUsd as number) - (lowest.observedPriceUsd as number)) / referencePriceUsd) * 10_000;
+    const fraction = ((highest.observedPriceUsd as number) - (lowest.observedPriceUsd as number)) / referencePriceUsd;
+    spreadBps = snapFraction(fraction, thresholds.minDisplayedSpreadBps / 10_000) * 10_000;
     highestObservedCoinId = highest.coinId;
     lowestObservedCoinId = lowest.coinId;
   }
@@ -281,16 +308,15 @@ export function analyzeWrappers(input: AnalyzeInput): AnalysisComputation {
   let verdictExplanation: string;
   if (referenceRows.length < 2 || referencePriceUsd === null) {
     verdict = "INSUFFICIENT_DATA";
-    verdictExplanation = "Fewer than two usable Solana wrappers remain after applying eligibility, outlier, and unit-mismatch rules.";
+    verdictExplanation = "A spread requires at least two distinct Solana mints that pass the liquidity and price checks.";
   } else if (reviewReasons.length > 0) {
     verdict = "REVIEW_REQUIRED";
-    verdictExplanation = `Comparison is unreliable because ${reviewReasons.join("; ")}. Excluded rows remain visible with their source records.`;
-  } else if ((spreadBps ?? 0) >= thresholds.minDisplayedSpreadBps) {
-    verdict = "COMPARABLE_SPREAD";
-    verdictExplanation = `At least two usable wrappers remain and the observed high-low spread is ${(spreadBps ?? 0).toFixed(1)} bps, above the ${thresholds.minDisplayedSpreadBps} bps display threshold.`;
+    verdictExplanation = `Check the excluded rows before interpreting the spread. ${reviewReasons.join("; ")}.`;
   } else {
-    verdict = "NO_CLEAR_SPREAD";
-    verdictExplanation = `At least two usable wrappers remain and the observed high-low spread is ${(spreadBps ?? 0).toFixed(1)} bps, below the ${thresholds.minDisplayedSpreadBps} bps display threshold.`;
+    const threshold = thresholds.minDisplayedSpreadBps;
+    const meets = (spreadBps ?? 0) >= threshold;
+    verdict = meets ? "COMPARABLE_SPREAD" : "NO_CLEAR_SPREAD";
+    verdictExplanation = `The high–low gap of ${formatSpread(spreadBps ?? 0, threshold)} ${meets ? "meets" : "falls below"} the ${threshold} bps threshold.`;
   }
 
   return {
@@ -305,5 +331,23 @@ export function analyzeWrappers(input: AnalyzeInput): AnalysisComputation {
     highestObservedCoinId,
     lowestObservedCoinId,
     reviewReasons,
+  };
+}
+
+export function simulate(source: AnalysisResponse, thresholds: Thresholds): AnalysisResponse {
+  const rows = source.wrappers.map((row): WrapperAnalysis => {
+    const recalculable = ["ELIGIBLE", "BELOW_THRESHOLD", "PRICE_OUTLIER", "POSSIBLE_UNIT_MISMATCH"].includes(row.status);
+    return {
+      ...row, deviationBps: null, calculation: emptyCalculation(),
+      status: recalculable ? "ELIGIBLE" : row.status,
+      exclusionReasons: recalculable ? [] : row.exclusionReasons,
+    };
+  });
+  const result = compare(rows, thresholds);
+  return {
+    ...source, thresholds, wrappers: rows,
+    wrappersEligibleForComparison: result.eligibleForComparisonCount,
+    referencePriceUsd: result.referencePriceUsd, spreadBps: result.spreadBps,
+    verdict: result.verdict, verdictExplanation: result.verdictExplanation,
   };
 }

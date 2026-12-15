@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   analyzeWrappers,
   detectPossibleUnitMismatch,
@@ -8,7 +8,7 @@ import {
   type WrapperPoolResult,
 } from "@/lib/analysis";
 import type { PoolObservation, RequestReceipt, RwaToken } from "@/lib/types";
-import { validateRwaDetail } from "@/lib/coingecko";
+import { buildRwaAnalysis, validateRwaDetail } from "@/lib/coingecko";
 
 function receipt(id = "receipt"): RequestReceipt {
   return {
@@ -120,6 +120,32 @@ describe("pool selection and wrapper statuses", () => {
 });
 
 describe("reference, outliers, ratios, and verdicts", () => {
+  function withPrices(...prices: number[]) {
+    const tokens = prices.map((_, index) => token(String(index)));
+    return run(tokens, new Map(prices.map((priceUsd, index) => [String(index), success([pool({ priceUsd })])])));
+  }
+
+  it("includes the exact 25 bps boundary without rounding nearby prices up", () => {
+    expect(withPrices(100.87375, 101.12625).verdict).toBe("COMPARABLE_SPREAD");
+    const justBelow = withPrices(100, 100.25);
+    expect(justBelow.verdict).toBe("NO_CLEAR_SPREAD");
+    expect(justBelow.verdictExplanation).not.toContain("25.0 bps, below");
+  });
+
+  it("excludes an exact 5% distance but not a smaller distance", () => {
+    expect(withPrices(200, 202, 212.10).wrappers[2].status).toBe("PRICE_OUTLIER");
+    expect(withPrices(200, 202, 212.09999).wrappers[2].status).toBe("ELIGIBLE");
+  });
+
+  it("does not count a second listing of the same mint as another market", () => {
+    const result = run([token("a"), token("b", "a-mint")], new Map([
+      ["a", success([pool()])], ["b", success([pool()])],
+    ]));
+    expect(result.verdict).toBe("INSUFFICIENT_DATA");
+    expect(result.wrappers[0].deviationBps).toBe(0);
+    expect(result.wrappers[1].calculation.includedInReference).toBe(false);
+  });
+
   it("detects a possible gram/ounce ratio", () => {
     expect(detectPossibleUnitMismatch(3110.35, 100)).toBe(31.1035);
   });
@@ -210,6 +236,12 @@ describe("reference, outliers, ratios, and verdicts", () => {
 });
 
 describe("response validation", () => {
+  it.each([{ symbol: 123 }, { name: {} }, { issuer_details: { name: [] } }])("rejects malformed token labels: %j", (entry) => {
+    expect(() => validateRwaDetail({
+      id: "gold", symbol: "xau", name: "Gold", asset_type: "commodity", tokens: [entry],
+    })).toThrow(/Unsupported/);
+  });
+
   it("fails safely when a token entry has an unsupported shape", () => {
     expect(() => validateRwaDetail({
       id: "gold",
@@ -232,10 +264,45 @@ describe("response validation", () => {
 });
 
 describe("receipt integrity", () => {
-  it("does not serialize a real API key into receipts", () => {
-    const serialized = JSON.stringify(receipt());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  async function analyzeWithPools(secondPool: unknown) {
+    vi.stubEnv("COINGECKO_API_KEY", "cg-local-sentinel");
+    vi.stubEnv("COINGECKO_BASE_URL", "https://pro-api.coingecko.com/api/v3");
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      if (url.includes("/rwas/")) return Response.json({
+        id: "nvidia", symbol: "NVDA", name: "NVIDIA", asset_type: "stock",
+        tokens: ["one", "two"].map(solana => ({ symbol: "nvda", platforms: { solana } })),
+      });
+      if (url.includes("/two/")) return Response.json(secondPool);
+      return Response.json({ data: [{ attributes: {
+        token_price_usd: "100", reserve_in_usd: "90000", volume_usd: { h24: "12000" },
+      } }] });
+    }));
+    return buildRwaAnalysis("nvidia");
+  }
+
+  it("keeps the price and receipt for each exact mint when symbols collide", async () => {
+    const result = await analyzeWithPools({ data: [{ attributes: {
+      token_price_usd: "101", reserve_in_usd: "80000", volume_usd: { h24: "11000" },
+    } }] });
+    expect(result.wrappers.map(row => row.observedPriceUsd)).toEqual([100, 101]);
+    for (const row of result.wrappers) {
+      expect(row.receipts[0].endpointPath).toContain(`/${row.solanaMint}/pools`);
+    }
+    const serialized = JSON.stringify(result);
     expect(serialized).toContain("$COINGECKO_API_KEY");
-    expect(serialized).not.toContain("cg-live-secret");
-    expect(serialized).not.toMatch(/x-cg-pro-api-key[^$]*[A-Za-z0-9]{20,}/);
+    expect(serialized).not.toContain("cg-local-sentinel");
+  });
+
+  it("records validation errors on HTTP 200 receipts without losing the other row", async () => {
+    const result = await analyzeWithPools({ data: null });
+    expect(result.wrappers[1].receipts[0].error).toMatch(/data is not an array/);
+    expect(result.wrappers[1].receipts[0].httpStatus).toBe(200);
+    expect(result.wrappers[0].status).toBe("ELIGIBLE");
+    expect(result.partial).toBe(true);
   });
 });

@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { writeFile } from "node:fs/promises";
 import { fetchRwaDetail, fetchRwaList, fetchSolanaPools } from "../lib/coingecko";
+import { solanaMintOf } from "../lib/analysis";
 
 const CANDIDATE_IDS = [
   "gold",
@@ -37,21 +38,25 @@ async function main() {
     try {
       const detail = await fetchRwaDetail(id);
       const tokens = detail.data.tokens ?? [];
-      const solanaTokens = tokens
-        .filter((token) => typeof token.platforms?.solana === "string" && token.platforms.solana.trim() !== "")
-        .map((token) => ({
+      const solanaTokens = tokens.flatMap((token) => {
+        const solanaMint = solanaMintOf(token);
+        if (!solanaMint) return [];
+        return [{
           coinId: token.id ?? null,
           symbol: token.symbol ?? null,
           name: token.name ?? null,
           issuer: token.issuer_details?.name ?? null,
-          solanaMint: token.platforms?.solana,
-        }));
+          solanaMint,
+        }];
+      });
 
       const poolChecks = [];
-      for (const token of solanaTokens.slice(0, 6)) {
-        if (!token.solanaMint || !token.coinId) continue;
+      const checked = new Set<string>();
+      for (const token of solanaTokens) {
+        if (checked.has(token.solanaMint)) continue;
+        checked.add(token.solanaMint);
         try {
-          const pools = await fetchSolanaPools(token.solanaMint, token.coinId);
+          const pools = await fetchSolanaPools(token.solanaMint, token.coinId ?? token.solanaMint);
           poolChecks.push({
             coinId: token.coinId,
             symbol: token.symbol,
@@ -95,7 +100,7 @@ async function main() {
 
   const output = {
     generatedAt: new Date().toISOString(),
-    credentialHandling: "No API key is included in this file. Requests used the server-side x-cg-pro-api-key header.",
+    credentialHandling: "No API key is included in this file. Requests used server-side header authentication.",
     endpoints: [
       "GET /rwas/list",
       "GET /rwas/{id}?tokens=true&tokenized_market_data=true",
@@ -110,7 +115,7 @@ async function main() {
     missingCandidates,
     assetResults,
     verifiedAssets,
-    note: "This discovery file records endpoint behavior and availability only. It does not hardcode market conclusions into the application.",
+    note: "Verified assets have two or more distinct Solana mints with a positive pool price. This does not establish comparison eligibility or liquidity.",
   };
 
   await writeFile(new URL("../evidence/discovery.json", import.meta.url), `${JSON.stringify(output, null, 2)}\n`);

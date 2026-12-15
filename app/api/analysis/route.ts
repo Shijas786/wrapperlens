@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const analysis = await buildRwaAnalysis(rwaId);
+    const analysis = await buildRwaAnalysis(rwaId, request.nextUrl.searchParams.get("history") === "1");
     return NextResponse.json(analysis, { headers: { "cache-control": "no-store" } });
   } catch (error) {
     if (error instanceof CoinGeckoRequestError && error.receipt.httpStatus === 429) {

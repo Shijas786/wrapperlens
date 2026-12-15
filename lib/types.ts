@@ -21,11 +21,7 @@ export interface RwaToken {
   [key: string]: unknown;
 }
 
-export interface RwaDetail {
-  id: string;
-  symbol: string;
-  name: string;
-  asset_type: AssetType;
+export interface RwaDetail extends RwaListItem {
   tokens?: RwaToken[];
   tokenized_market_data?: Record<string, unknown>;
   last_updated?: string;
@@ -62,7 +58,7 @@ export interface PoolResponse {
 
 export interface RequestReceipt {
   id: string;
-  purpose: "rwa_list" | "rwa_detail" | "solana_pools" | "rwa_tickers";
+  purpose: "rwa_list" | "rwa_detail" | "solana_pools" | "rwa_tickers" | "pool_history";
   endpointPath: string;
   query?: Record<string, string | number | boolean>;
   httpStatus: number | null;
@@ -87,6 +83,7 @@ export interface PoolObservation {
 export type WrapperStatus =
   | "ELIGIBLE"
   | "NO_SOLANA_MINT"
+  | "DUPLICATE_MINT"
   | "NO_SOLANA_POOLS"
   | "MISSING_PRICE"
   | "MISSING_LIQUIDITY"
@@ -156,6 +153,7 @@ export interface AnalysisComputation {
 
 export interface AnalysisResponse {
   generatedAt: string;
+  hourlyCloses?: Record<string, Record<number, number>>;
   rwa: {
     id: string;
     symbol: string;
