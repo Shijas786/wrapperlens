@@ -6,7 +6,31 @@ WrapperLens is an original hackathon web application for inspecting multiple tok
 
 The product intentionally avoids trading instructions. It does not call any wrapper a best buy, safe asset, undervalued asset, or arbitrage opportunity.
 
+## What it does
+
+- **Problem:** the same tokenized real-world asset can exist in several wrappers whose observed prices and liquidity differ, while missing or inconsistent data can make a naive comparison misleading.
+- **User:** RWA researchers, analysts, and hackathon judges who need a fast source-backed comparison rather than an unsupported trading recommendation.
+- **Magic moment:** select an asset, inspect the wrapper spread, then open any row and reproduce the displayed price, reserve, volume, and deviation from the raw API receipt.
+- **Concrete proof point:** every calculated row carries request-level evidence, and the recorded development discovery found six gold wrappers with Solana mints.
+
+## Why it is novel
+
+WrapperLens treats data integrity as part of the comparison mechanic. It does not merely show prices: it keeps excluded wrappers visible, separates primary-pool observations from aggregate market data, flags possible unit mismatches without correcting them, and returns `INSUFFICIENT_DATA` or `REVIEW_REQUIRED` when the evidence does not support a clean comparison.
+
 ![WrapperLens dashboard](public/screenshots/dashboard.png)
+
+## Live demo
+
+Public deployment is not yet linked here. The application is ready for a logged-out browser demo once deployed; no wallet or user account is required.
+
+Thirty-second judge path after deployment or local startup:
+
+1. Open the app.
+2. Keep **Gold** selected or choose **NVIDIA** / **S&P 500 ETF Trust**.
+3. Read the verdict, reference price, spread, and excluded-row reasons.
+4. Open an eligible wrapper receipt.
+5. Compare the displayed observed pool price with the raw Solana pool object in the receipt.
+
 
 ## Setup and local development
 
@@ -86,6 +110,14 @@ WrapperLens meaningfully uses Solana contract and pool data rather than treating
 
 The endpoint returns ranked top pools, not guaranteed complete coverage. WrapperLens therefore labels reserve as **primary pool reserve** and never sums or presents it as total Solana liquidity.
 
+## How it works
+
+1. The browser selects a verified RWA and calls a same-origin Next.js route.
+2. The server retrieves the RWA wrapper list from CoinGecko.
+3. Each wrapper with `platforms.solana` is queried through the Solana onchain pools endpoint.
+4. Deterministic TypeScript functions select primary pools, reject unusable rows, calculate the median reference, deviations, spread, statuses, and verdict.
+5. The client renders the table and evidence drawer without receiving the CoinGecko key.
+
 ## Architecture overview
 
 - Next.js App Router
@@ -98,6 +130,15 @@ The endpoint returns ranked top pools, not guaranteed complete coverage. Wrapper
 - No database, authentication, wallet connection, transaction execution, or trading agent
 
 The browser calls only same-origin route handlers. CoinGecko authentication stays on the server.
+
+## Stack
+
+- Frontend: Next.js App Router, React, TypeScript, plain CSS
+- Backend: Next.js Route Handlers
+- Data: CoinGecko RWA endpoints and CoinGecko onchain Solana pool endpoint
+- Chain context: Solana mints, pools, DEX identifiers, and Solscan links
+- Tests: Vitest
+- Infrastructure: no database, auth system, wallet integration, or transaction execution
 
 ## Calculation methodology
 
@@ -153,6 +194,40 @@ Selecting any table row opens an evidence drawer containing:
 
 ![Evidence drawer](public/screenshots/evidence-drawer.png)
 
+## What is live vs. next
+
+**Live now**
+
+- Live CoinGecko RWA wrapper retrieval
+- Exact Solana mint extraction from RWA responses
+- Live Solana top-pool retrieval
+- Deterministic eligibility, reference-price, spread, status, and verdict calculations
+- Evidence receipts with raw response objects and copyable placeholder-key curl commands
+- Loading, empty-data, partial-data, upstream-error, and rate-limit states
+
+**Not in this MVP**
+
+- Trading, wallet connection, transaction execution, or autonomous agents
+- Underlying-stock spot comparison, dividend adjustment, issuer ranking, or historical analysis
+- Automatic correction of possible unit mismatches
+- Complete Solana liquidity coverage; only ranked top pools returned by the API are examined
+
+**Remaining submission packaging**
+
+- Public deployment URL
+- Recorded demo video
+
+## Verify it
+
+| Claim | How to verify | Evidence |
+|---|---|---|
+| RWA wrappers come from CoinGecko | Open a row receipt and inspect the RWA detail request and raw response | `/rwas/{id}?tokens=true&tokenized_market_data=true` receipt |
+| Solana pool figures are observed onchain pool data | Compare the row's price, reserve, and volume with the raw pool object | `/onchain/networks/solana/tokens/{mint}/pools` receipt |
+| Calculations are deterministic | Run `npm test` | 22 focused Vitest cases |
+| Discovery used real API responses | Inspect `evidence/discovery.json` or rerun `npm run discover` with your own key | sanitized discovery evidence |
+| The app builds from a clean checkout | Run `npm ci && npm test && npm run build` | verified during development |
+| API keys are not exposed | Inspect receipts and browser responses; curl examples use `$COINGECKO_API_KEY` | placeholder-only evidence output |
+
 ## Known limitations
 
 - Ranked top pools are not complete pool coverage.
@@ -187,6 +262,14 @@ The tests cover medians, basis-point deviations, missing and invalid prices, nul
 - Dashboard screenshot: [`public/screenshots/dashboard.png`](public/screenshots/dashboard.png)
 - Evidence-drawer screenshot: [`public/screenshots/evidence-drawer.png`](public/screenshots/evidence-drawer.png)
 
-## Attribution
+## AI and third-party attribution
 
-Price data by [CoinGecko](https://www.coingecko.com/). On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com/).
+- Price data by [CoinGecko](https://www.coingecko.com/).
+- On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com/).
+- Devin AI assisted with implementation, tests, documentation, and verification under the project brief.
+- Prior public hackathon project pages were used only for high-level design lessons; no code, branding, UI, text, methodology descriptions, or repositories were copied.
+- No market data, spread, liquidity figure, or verdict in the live interface is fabricated or generated by an LLM.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
