@@ -150,6 +150,13 @@ export function validateRwaDetail(value: unknown): RwaDetail {
   if (!isRecord(value)) throw new Error("Unsupported /rwas/{id} response: expected an object.");
   const tokens = value.tokens === undefined ? undefined : value.tokens;
   if (tokens !== undefined && !Array.isArray(tokens)) throw new Error("Unsupported /rwas/{id} response: tokens is not an array.");
+  if (Array.isArray(tokens)) {
+    for (const [index, token] of tokens.entries()) {
+      if (!isRecord(token)) throw new Error(`Unsupported token entry at index ${index}.`);
+      if (token.platforms !== undefined && !isRecord(token.platforms)) throw new Error(`Unsupported token platforms at index ${index}.`);
+      if (token.issuer_details !== undefined && !isRecord(token.issuer_details)) throw new Error(`Unsupported issuer details at index ${index}.`);
+    }
+  }
   return {
     ...(value as RwaDetail),
     id: requireString(value.id, "id"),

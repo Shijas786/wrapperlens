@@ -66,12 +66,15 @@ const UNIT_RATIO_TARGETS = [
   2.5,
   2,
   1.5,
+  4 / 3,
+  1.25,
+  1.2,
 ];
 
 export function detectPossibleUnitMismatch(price: number, reference: number): number | null {
   if (!Number.isFinite(price) || !Number.isFinite(reference) || price <= 0 || reference <= 0) return null;
   const ratio = Math.max(price, reference) / Math.min(price, reference);
-  if (ratio < 1.45) return null;
+  if (ratio < 1.15) return null;
   for (const target of UNIT_RATIO_TARGETS) {
     const tolerance = target >= 10 ? 0.012 : 0.008;
     if (Math.abs(ratio - target) / target <= tolerance) return target;

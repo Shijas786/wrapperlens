@@ -8,6 +8,7 @@ import {
   type WrapperPoolResult,
 } from "@/lib/analysis";
 import type { PoolObservation, RequestReceipt, RwaToken } from "@/lib/types";
+import { validateRwaDetail } from "@/lib/coingecko";
 
 function receipt(id = "receipt"): RequestReceipt {
   return {
@@ -127,6 +128,10 @@ describe("reference, outliers, ratios, and verdicts", () => {
     expect(detectPossibleUnitMismatch(400, 100)).toBe(4);
   });
 
+  it("detects a possible simple fractional-share ratio", () => {
+    expect(detectPossibleUnitMismatch(125, 100)).toBe(1.25);
+  });
+
   it("flags a possible unit mismatch and excludes it from the reference", () => {
     const result = run(
       [token("a"), token("b"), token("mismatch")],
@@ -201,6 +206,28 @@ describe("reference, outliers, ratios, and verdicts", () => {
     expect(result.wrappers.find((row) => row.coinId === "a")?.status).toBe("ELIGIBLE");
     expect(result.wrappers.find((row) => row.coinId === "b")?.status).toBe("ELIGIBLE");
     expect(result.verdict).toBe("REVIEW_REQUIRED");
+  });
+});
+
+describe("response validation", () => {
+  it("fails safely when a token entry has an unsupported shape", () => {
+    expect(() => validateRwaDetail({
+      id: "gold",
+      symbol: "xau",
+      name: "Gold",
+      asset_type: "commodity",
+      tokens: [null],
+    })).toThrow(/Unsupported token entry/);
+  });
+
+  it("fails safely when token platforms are not objects", () => {
+    expect(() => validateRwaDetail({
+      id: "gold",
+      symbol: "xau",
+      name: "Gold",
+      asset_type: "commodity",
+      tokens: [{ id: "bad", platforms: "solana" }],
+    })).toThrow(/Unsupported token platforms/);
   });
 });
 
