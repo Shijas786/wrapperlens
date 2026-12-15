@@ -285,6 +285,7 @@ export default function Dashboard() {
       {analysis ? (
         <>
           {analysis.partial ? <section className="state-card warn-state">Partial result: at least one wrapper request failed. Successful rows are preserved and failed rows remain visible.</section> : null}
+          {analysis.receipts.some((receipt) => receipt.httpStatus === 429) ? <section className="state-card warn-state">CoinGecko rate limiting affected at least one wrapper request. Rows depending on that request are marked API_ERROR; no market data was substituted.</section> : null}
           {analysis.wrappers.length === 0 ? <section className="state-card">CoinGecko returned no wrapper tokens for this RWA. No comparison is being inferred.</section> : null}
 
           <section className="summary-grid" aria-label="Analysis summary">

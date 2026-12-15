@@ -222,7 +222,11 @@ export async function fetchRwaList(): Promise<{ data: RwaListItem[]; receipt: Re
     purpose: "rwa_list",
     receiptId: "rwa-list",
   });
-  return { data: validateRwaList(result.data), receipt: result.receipt };
+  try {
+    return { data: validateRwaList(result.data), receipt: result.receipt };
+  } catch (error) {
+    throw new CoinGeckoRequestError(error instanceof Error ? error.message : "Unsupported RWA list response", result.receipt);
+  }
 }
 
 export async function fetchRwaDetail(id: string): Promise<{ data: RwaDetail; receipt: RequestReceipt }> {
@@ -232,7 +236,11 @@ export async function fetchRwaDetail(id: string): Promise<{ data: RwaDetail; rec
     purpose: "rwa_detail",
     receiptId: `rwa-detail-${id}`,
   });
-  return { data: validateRwaDetail(result.data), receipt: result.receipt };
+  try {
+    return { data: validateRwaDetail(result.data), receipt: result.receipt };
+  } catch (error) {
+    throw new CoinGeckoRequestError(error instanceof Error ? error.message : "Unsupported RWA detail response", result.receipt);
+  }
 }
 
 export async function fetchSolanaPools(tokenAddress: string, coinId: string): Promise<{ data: ReturnType<typeof validatePoolResponse>; pools: PoolObservation[]; receipt: RequestReceipt }> {
@@ -246,8 +254,12 @@ export async function fetchSolanaPools(tokenAddress: string, coinId: string): Pr
     purpose: "solana_pools",
     receiptId: `solana-pools-${coinId}`,
   });
-  const validated = validatePoolResponse(result.data);
-  return { data: validated, pools: normalizePools(validated), receipt: result.receipt };
+  try {
+    const validated = validatePoolResponse(result.data);
+    return { data: validated, pools: normalizePools(validated), receipt: result.receipt };
+  } catch (error) {
+    throw new CoinGeckoRequestError(error instanceof Error ? error.message : "Unsupported Solana pools response", result.receipt);
+  }
 }
 
 function tokenKey(token: RwaToken, index: number): string {
