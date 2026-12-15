@@ -28,7 +28,7 @@ The deployment is public and requires no wallet, login, or user account.
 Thirty-second judge path:
 
 1. Open the app.
-2. Keep **Gold** selected or choose **NVIDIA** / **S&P 500 ETF Trust**.
+2. Keep **Gold** selected or choose one of the ten verified assets, including NVIDIA, Apple, Tesla, Microsoft, Amazon, Broadcom, and metal/ETF groups.
 3. Read the verdict, reference price, spread, and excluded-row reasons.
 4. Open an eligible wrapper receipt.
 5. Compare the displayed observed pool price with the raw Solana pool object in the receipt.
@@ -200,7 +200,7 @@ Selecting any table row opens an evidence drawer containing:
 
 **Live now**
 
-- Live CoinGecko RWA wrapper retrieval
+- Live CoinGecko RWA wrapper retrieval across ten discovery-verified assets
 - Exact Solana mint extraction from RWA responses
 - Live Solana top-pool retrieval
 - Deterministic eligibility, reference-price, spread, status, and verdict calculations
