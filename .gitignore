@@ -8,6 +8,3 @@ out/
 .DS_Store
 coverage/
 tsconfig.tsbuildinfo
-
-# Local Netlify folder
-.netlify
